@@ -5,7 +5,7 @@ export interface DownloadRequest{
       downloadTime: number;
 } 
 
-export interface DownloadPRogress extends DownloadRequest{
+export interface DownloadProgress extends DownloadRequest{
       startTick: number;
       endTick: number;
 }

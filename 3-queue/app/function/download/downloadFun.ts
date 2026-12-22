@@ -1,7 +1,7 @@
 import { PriorityQueue } from '../../lib/queue';
 import {
   DownloadRequest,
-  DownloadPRogress,
+  DownloadProgress,
   MAX_CONCURRENT,
 } from '../../models/download.model';
 
@@ -23,12 +23,12 @@ export function addToQueue(
 // One tick: 1) complete finished  2) start new while slots free
 export function processTick(
   queue: PriorityQueue<DownloadRequest>,
-  active: DownloadPRogress[],
+  active: DownloadProgress[],
   tick: number,
   log: (message: string) => void
-): { active: DownloadPRogress[]; isDone: boolean } {
+): { active: DownloadProgress[]; isDone: boolean } {
   // 1. COMPLETE finished downloads (frees slots)
-  const stillActive: DownloadPRogress[] = [];
+  const stillActive: DownloadProgress[] = [];
   for (const d of active) {
     if (tick >= d.endTick) {
       log(`Download completed: ${d.fileName}`);

@@ -10,14 +10,7 @@ export interface MessageChat {
 export interface MessageQueueJob {
     id: string;
     userMessages: MessageChat[];
-    enqueuedMessages: MessageChat[];
 }
-
-export const UserMessageQueue: string[] = [
-        "hello",
-        "how are you?",
-        "Tell me a joke.",
-]
 
 export const AiMessageQueue: string[] = [
         "Hi! How can I help you?",

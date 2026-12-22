@@ -4,7 +4,7 @@
   import { PriorityQueue } from '../../lib/queue';
   import {
     DownloadRequest,
-    DownloadPRogress,
+    DownloadProgress,
     MAX_CONCURRENT,
     TICK_MS,
   } from '../../models/download.model';
@@ -17,13 +17,13 @@
   export default function DownloadManage() {
     // Live data for the timer
     const queueRef = useRef(new PriorityQueue<DownloadRequest>((d) => d.priority));
-    const activeRef = useRef<DownloadPRogress[]>([]);
+    const activeRef = useRef<DownloadProgress[]>([]);
     const tickRef = useRef(0);
 
     // UI state
     const [logs, setLogs] = useState<string[]>([]);
     const [waiting, setWaiting] = useState<DownloadRequest[]>([]);
-    const [active, setActive] = useState<DownloadPRogress[]>([]);
+    const [active, setActive] = useState<DownloadProgress[]>([]);
     const [tick, setTick] = useState(0);
     const [isRunning, setIsRunning] = useState(false);
 

@@ -112,7 +112,6 @@ export default function AIMessageQueueChat() {
     messageQueueRef.current.enqueue({
       id: crypto.randomUUID(),
       userMessages: [newMessage],
-      enqueuedMessages: [],
     });
     setQueueCount(messageQueueRef.current.size());
 
