@@ -32,15 +32,20 @@ endDrag(): void {
   this.dragging = false;
 }
 
-nudge(deltaX: number): void {
-  this.velocity += deltaX;
+// Glide by a distance in px. Friction shrinks the speed each tick, so the
+// total travel is velocity / (1 - friction).
+slideBy(distance: number): void {
+  this.velocity += distance * (1 - this.friction);
 }
 
 tick(): number {
   if (!this.dragging) {
     this.x += this.velocity;
     this.velocity *= this.friction;
-    if (Math.abs(this.velocity) < 0.05) this.velocity = 0;
+    if (Math.abs(this.velocity) < 0.05) {
+      this.x += this.velocity / (1 - this.friction); // finish the last bit, so slides stay lined up
+      this.velocity = 0;
+    }
   }
   // Wrap seamlessly within [-setWidth, 0)
   this.x = ((((this.x + this.setWidth) % this.setWidth) + this.setWidth) % this.setWidth) - this.setWidth;

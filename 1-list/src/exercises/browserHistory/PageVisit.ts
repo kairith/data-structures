@@ -1,6 +1,6 @@
 
 
-
+//Exercise 1 : Browser History Manager (Doubly Linked List)
 export class PageVisit {
     public readonly VisitAt: Date;
 

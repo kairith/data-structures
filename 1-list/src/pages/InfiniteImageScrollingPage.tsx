@@ -47,12 +47,12 @@ const InfiniteImageScrollingPage = () => {
 
   const handlePrev = () => {
     setActiveSlide(carousel.goPrev());
-    physicsRef.current.nudge(22);
+    physicsRef.current.slideBy(CARD_W + GAP);
   };
 
   const handleNext = () => {
     setActiveSlide(carousel.goNext());
-    physicsRef.current.nudge(-22);
+    physicsRef.current.slideBy(-(CARD_W + GAP));
   };
 
   const items = [...slides, ...slides, ...slides];
@@ -60,7 +60,7 @@ const InfiniteImageScrollingPage = () => {
 
 
   return (
-   <div style={{ minHeight: "100vh", padding: "40px 0", fontFamily: "Inter, system-ui, sans-serif" }}>
+   <div style={{ padding: "40px 0", fontFamily: "Inter, system-ui, sans-serif" }}>
      <div style={{ padding: "0 40px 24px", display: "flex", alignItems: "center", gap: 12 }}>
        <button onClick={handlePrev} disabled={!carousel.ToGoPrev}>Prev</button>
        <strong>Current: {activeSlide?.Name ?? "Empty"}</strong>

@@ -1,3 +1,4 @@
+// Exercise 2 OOP concepts: Product Carousel (Doubly Linked List)
 export class ProductSlide {
   constructor(
     public readonly Name: string,
