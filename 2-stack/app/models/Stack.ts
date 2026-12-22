@@ -1,6 +1,8 @@
+import type { IStack } from "./IStack";
+
 // Stack = LIFO (Last In, First Out).
 // Items are added and removed only at the TOP (the end of the array).
-export class Stack<T> {
+export class Stack<T> implements IStack<T> {
   // "#" makes the array truly private (the book's WeakMap trick, built into modern JS).
   // Nobody outside the class can remove items from the middle of the stack.
   #items: T[] = [];

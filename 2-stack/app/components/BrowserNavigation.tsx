@@ -1,47 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import Stack from "../models/Stack";
+import { BrowserHistory } from "../models/BrowserHistory";
 
 export default function BrowserNavigation() {
-  const [backStack] = useState(() => new Stack<string>()); // pages behind us
-  const [forwardStack] = useState(() => new Stack<string>()); // pages ahead of us
-  const [currentPage, setCurrentPage] = useState<string | null>(null);
+  // BrowserHistory owns the back/forward logic. This component only calls it and shows the result.
+  const [history] = useState(() => new BrowserHistory());
+  const [currentPage, setCurrentPage] = useState<string | null>(null); // copy, so React re-renders
   const [urlInput, setUrlInput] = useState("");
 
-  // Go to a new page
   function visitPage(url: string): void {
-    const cleanUrl = url.trim();
-    if (!cleanUrl || cleanUrl === currentPage) return;
-
-    if (currentPage !== null) {
-      backStack.push(currentPage); // current page goes behind us
-    }
-    forwardStack.clear(); // a new visit kills the forward history
-    setCurrentPage(cleanUrl);
+    history.visitPage(url);
+    setCurrentPage(history.getCurrentPage());
     setUrlInput("");
   }
 
-  // Back: current page goes to forward stack, top of back stack becomes current
-  function goBack(): string | null {
-    if (backStack.isEmpty() || currentPage === null) return currentPage;
-    forwardStack.push(currentPage);
-    const previousPage = backStack.pop()!;
-    setCurrentPage(previousPage);
-    return previousPage;
+  function goBack(): void {
+    setCurrentPage(history.goBack());
   }
 
-  // Forward: the opposite of goBack
-  function goForward(): string | null {
-    if (forwardStack.isEmpty() || currentPage === null) return currentPage;
-    backStack.push(currentPage);
-    const nextPage = forwardStack.pop()!;
-    setCurrentPage(nextPage);
-    return nextPage;
-  }
-
-  function getCurrentPage(): string | null {
-    return currentPage;
+  function goForward(): void {
+    setCurrentPage(history.goForward());
   }
 
   return (
@@ -52,7 +31,7 @@ export default function BrowserNavigation() {
         <button
           type="button"
           onClick={goBack}
-          disabled={backStack.isEmpty()}
+          disabled={!history.canGoBack()}
           className="rounded-lg border px-3 py-1.5 disabled:opacity-40"
         >
           ← Back
@@ -60,7 +39,7 @@ export default function BrowserNavigation() {
         <button
           type="button"
           onClick={goForward}
-          disabled={forwardStack.isEmpty()}
+          disabled={!history.canGoForward()}
           className="rounded-lg border px-3 py-1.5 disabled:opacity-40"
         >
           Forward →
@@ -82,9 +61,9 @@ export default function BrowserNavigation() {
         </button>
       </div>
 
-      <p className="mt-4">Current page: {getCurrentPage() ?? "No page visited yet"}</p>
-      <p className="mt-2 text-sm">Back stack: {backStack.toArray().join(" → ") || "Empty"}</p>
-      <p className="text-sm">Forward stack: {forwardStack.toArray().join(" → ") || "Empty"}</p>
+      <p className="mt-4">Current page: {currentPage ?? "No page visited yet"}</p>
+      <p className="mt-2 text-sm">Back stack: {history.getBackHistory().join(" → ") || "Empty"}</p>
+      <p className="text-sm">Forward stack: {history.getForwardHistory().join(" → ") || "Empty"}</p>
     </div>
   );
 }

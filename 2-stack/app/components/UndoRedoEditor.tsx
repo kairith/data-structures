@@ -1,33 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import Stack from "../models/Stack";
+import { TextHistory } from "../models/TextHistory";
 
 export default function UndoRedoEditor() {
-  // Create each stack ONCE. useState(() => ...) keeps the same stack between renders.
-  const [undoStack] = useState(() => new Stack<string>()); // old texts
-  const [redoStack] = useState(() => new Stack<string>()); // undone texts
-  const [text, setText] = useState(""); // current text on screen
+  // TextHistory owns the undo/redo logic. This component only calls it and shows the result.
+  const [history] = useState(() => new TextHistory());
+  const [text, setText] = useState(""); // copy of the current text, so React re-renders
 
-  // User typed: save the old text, then show the new text
   function handleInputChange(newText: string): void {
-    undoStack.push(text); // remember old text
-    redoStack.clear(); // a new change kills the redo history
-    setText(newText);
+    history.write(newText);
+    setText(history.getText());
   }
 
-  // Go back one step
   function undo(): void {
-    if (undoStack.isEmpty()) return;
-    redoStack.push(text); // keep current text so we can redo it
-    setText(undoStack.pop()!); // the last saved text comes back
+    history.undo();
+    setText(history.getText());
   }
 
-  // Go forward one step
   function redo(): void {
-    if (redoStack.isEmpty()) return;
-    undoStack.push(text); // keep current text so we can undo again
-    setText(redoStack.pop()!);
+    history.redo();
+    setText(history.getText());
   }
 
   // Ctrl+Z = undo, Ctrl+Y (or Ctrl+Shift+Z) = redo
@@ -60,18 +53,18 @@ export default function UndoRedoEditor() {
         <button
           type="button"
           onClick={undo}
-          disabled={undoStack.isEmpty()}
+          disabled={!history.canUndo()}
           className="rounded-lg border px-3 py-1.5 disabled:opacity-40"
         >
-          Undo ({undoStack.size()})
+          Undo ({history.getUndoCount()})
         </button>
         <button
           type="button"
           onClick={redo}
-          disabled={redoStack.isEmpty()}
+          disabled={!history.canRedo()}
           className="rounded-lg border px-3 py-1.5 disabled:opacity-40"
         >
-          Redo ({redoStack.size()})
+          Redo ({history.getRedoCount()})
         </button>
       </div>
 

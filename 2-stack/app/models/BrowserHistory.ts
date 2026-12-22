@@ -1,14 +1,15 @@
+import type { IStack } from "./IStack";
 import Stack from "./Stack";
 
 export class BrowserHistory {
 
-   private backStack: Stack<string>;
-   private forwardStack: Stack<string>
+   private backStack: IStack<string>;
+   private forwardStack: IStack<string>
    private currentPage: string | null;
     constructor(
         currentPage: string | null = null,
-        backStack: Stack<string> = new Stack<string>(),
-        forwardStack: Stack<string> = new Stack<string>()
+        backStack: IStack<string> = new Stack<string>(),
+        forwardStack: IStack<string> = new Stack<string>()
       ) {
         this.currentPage = currentPage;
         this.backStack = backStack;

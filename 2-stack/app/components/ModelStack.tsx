@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Stack from "../models/Stack";
+import LinkedStack from "../models/LinkedStack";
 
 export default function ModalStack() {
-  const [modalStack] = useState(() => new Stack<string>());
+  const [modalStack] = useState(() => new LinkedStack<string>());
   // Copy of the stack used for drawing. Changing it tells React to re-render.
   const [openModals, setOpenModals] = useState<string[]>([]);
   const [counter, setCounter] = useState(1); // makes unique ids: Modal-1, Modal-2...

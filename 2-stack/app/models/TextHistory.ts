@@ -1,15 +1,16 @@
+import type { IStack } from "./IStack";
 import Stack from "./Stack";
 
 // Manages text history using two LIFO stacks for undo and redo operations
 export class TextHistory {
-  private undoStack: Stack<string>;
-  private redoStack: Stack<string>;
+  private undoStack: IStack<string>;
+  private redoStack: IStack<string>;
   private currentText: string;
 
   constructor(
     currentText: string = "",
-    undoStack: Stack<string> = new Stack<string>(), // stores previous text states for undo
-    redoStack: Stack<string> = new Stack<string>() // stores undone text states for redo
+    undoStack: IStack<string> = new Stack<string>(), // stores previous text states for undo
+    redoStack: IStack<string> = new Stack<string>() // stores undone text states for redo
   ) {
     // Initialize the current text and both stacks
     this.currentText = currentText;
